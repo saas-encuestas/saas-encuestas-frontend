@@ -1,0 +1,22 @@
+<header class="app-header">
+  <a routerLink="/encuestas" class="brand">
+    <span class="brand-icon">&#9679;</span>
+    <span class="brand-name">SaaS Encuestas</span>
+  </a>
+
+  <div class="theme-selector">
+    <span class="theme-label">Tema:</span>
+    <div class="theme-buttons">
+      <button
+        *ngFor="let theme of themes"
+        class="theme-btn"
+        [class.active]="currentTheme.id === theme.id"
+        (click)="selectTheme(theme)"
+        [title]="theme.name"
+      >
+        <span class="swatch" [style.background]="theme.swatch"></span>
+        {{ theme.name }}
+      </button>
+    </div>
+  </div>
+</header>

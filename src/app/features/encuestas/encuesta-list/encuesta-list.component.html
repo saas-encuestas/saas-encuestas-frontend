@@ -1,0 +1,38 @@
+<div class="encuesta-list-container">
+  <h1 class="page-title">Encuestas disponibles</h1>
+
+  <!-- Spinner -->
+  <div *ngIf="loading()" class="spinner-wrapper">
+    <div class="spinner"></div>
+    <p>Cargando encuestas...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!loading() && error()" class="error-message">
+    <p>{{ error() }}</p>
+  </div>
+
+  <!-- Sin resultados -->
+  <div *ngIf="!loading() && !error() && encuestas().length === 0" class="empty-state">
+    <p>No hay encuestas disponibles por el momento.</p>
+  </div>
+
+  <!-- Grid de cards -->
+  <div *ngIf="!loading() && !error() && encuestas().length > 0" class="encuestas-grid">
+    <div class="card" *ngFor="let encuesta of encuestas()">
+      <div class="card-body">
+        <h2 class="card-title">{{ encuesta.titulo }}</h2>
+        <p class="card-description">{{ encuesta.descripcion }}</p>
+        <span class="card-author">Creado por: {{ encuesta.nombreUsuario }}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" (click)="responder(encuesta.idEncuesta)">
+          Responder
+        </button>
+        <button class="btn btn-secondary" (click)="verResultados(encuesta.idEncuesta)">
+          Ver resultados
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
